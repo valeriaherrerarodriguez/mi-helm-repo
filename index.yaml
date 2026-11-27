@@ -1,0 +1,14 @@
+apiVersion: v1
+entries:
+  teemii-chart:
+  - apiVersion: v2
+    appVersion: latest
+    created: "2026-11-27T09:19:09.941700536-06:00"
+    description: Despliegue de Teemii (frontend, backend y base de datos) en Kubernetes
+    digest: baede42ab4392e045e71d278399a10a8039e9ea97f7aae65ae4e8915da3d5c1b
+    name: teemii-chart
+    type: application
+    urls:
+    - https://valeriaherrerarodriguez.github.io/mi-helm-repo/teemii-chart-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-11-27T09:19:09.940347516-06:00"
