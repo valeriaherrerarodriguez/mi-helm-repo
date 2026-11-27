@@ -4,10 +4,12 @@ Repositorio público de Helm Charts publicado con GitHub Pages.
 
 ## Uso
 
+```bash
 helm repo add reto-estudiante https://valeriaherrerarodriguez.github.io/mi-helm-repo/
 helm repo update
 helm search repo reto-estudiante
 helm install mi-prueba reto-estudiante/teemii-chart
+```
 
 ## Charts disponibles
 
@@ -26,7 +28,7 @@ helm install mi-prueba reto-estudiante/teemii-chart
 | `frontend.service.type` | Tipo de Service del frontend | `NodePort` |
 | `frontend.service.port` | Puerto del Service del frontend | `8080` |
 | `frontend.service.nodePort` | NodePort del frontend | `30080` |
-| `frontend.customNginx.enabled` | Montar configuración de nginx generada por Helm | `false` |
+| `frontend.customNginx.enabled` | Usar la configuración de nginx del chart (opcional; por defecto se usa la de la imagen) | `false` |
 | `backend.serviceName` | Nombre del Service del backend | `teemii-backend` |
 | `backend.url` | URL que usa el frontend para el backend | `http://teemii-backend:3000` |
 | `backend.replicas` | Réplicas del backend | `1` |
@@ -46,9 +48,8 @@ helm install mi-prueba reto-estudiante/teemii-chart
 | `ingress.className` | IngressClass | `nginx` |
 | `ingress.host` | Host del Ingress | `teemii.local` |
 
-Ejemplo:
-helm install mi-prueba reto-estudiante/teemii-chart --set frontend.replicas=2
+## Ejemplo con parámetros
 
-## Publicar una nueva versión
-1. Cambiar el chart en charts/teemii-chart y subir `version` en Chart.yaml (ej. 0.1.0 -> 0.1.1).
-2. git push a main: el workflow de GitHub Actions empaqueta el chart y actualiza index.yaml.
+```bash
+helm install mi-prueba reto-estudiante/teemii-chart --set frontend.replicas=2
+```
